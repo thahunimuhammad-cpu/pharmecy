@@ -1,24 +1,62 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
 
-## Getting Started
+## Medical Store Management System
 
-First, run the development server:
+A comprehensive web application for managing a medical store's inventory, customers, and sales.
+
+### Features
+
+- Dashboard with key metrics and alerts
+- Inventory management (add, edit, delete medicines)
+- Customer management
+- Billing system for processing sales
+- Responsive design with Tailwind CSS
+
+## Setup
+
+### Prerequisites
+
+- Node.js 18+
+- Supabase account
+
+### Installation
+
+1. Clone the repository and install dependencies:
+
+```bash
+npm install
+```
+
+2. Set up Supabase:
+
+   - Create a new project at [supabase.com](https://supabase.com)
+   - Go to your project's SQL Editor
+   - Run the SQL script from `supabase_schema.sql` to create the database tables
+
+3. Configure environment variables:
+
+   - Copy `.env.local` and update with your Supabase credentials:
+     ```
+     NEXT_PUBLIC_SUPABASE_URL=your_supabase_url
+     NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key
+     ```
+
+4. Run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Database Schema
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The application uses the following tables:
+
+- `medicines`: Store medicine information (name, batch, expiry, price, cost, stock)
+- `customers`: Customer details (name, phone, email)
+- `sales`: Sales transactions (customer, date, total, profit)
+- `sale_items`: Items within each sale (medicine, quantity, price)
 
 ## Learn More
 
